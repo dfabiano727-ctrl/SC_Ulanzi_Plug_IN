@@ -2,6 +2,11 @@
 
 const http = require('node:http');
 const crypto = require('node:crypto');
+const path = require('node:path');
+const { execFile } = require('node:child_process');
+const { promisify } = require('node:util');
+const actions = require('./com.ulanzi.starcitizen.ulanziPlugin/plugin/catalog.js');
+const execFileAsync = promisify(execFile);
 
 const bridgeKey = process.env.SC_BRIDGE_KEY || '';
 const token = process.env.SC_TELEMETRY_TOKEN || '';
@@ -13,16 +18,7 @@ if (base.protocol !== 'http:' || base.hostname !== '127.0.0.1' || base.username 
 }
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid SC_BRIDGE_PORT.');
 
-const controls = {
-  atc: '/api/v1/actions/v_atc_request/trigger',
-  gear: '/api/v1/ship/functions/gear/press',
-  flightready: '/api/v1/actions/v_flightready/trigger',
-  power: '/api/v1/ship/functions/power_main/press',
-  engines: '/api/v1/ship/functions/power_engines/press',
-  shields: '/api/v1/ship/functions/power_shields/press',
-  weapons: '/api/v1/ship/functions/power_weapons/press',
-  quantum: '/api/v1/actions/v_toggle_qdrive_engagement/trigger'
-};
+let hotkeyBusy = false;
 
 function reply(res, status, data, cors = {}) {
   res.writeHead(status, { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
@@ -46,7 +42,7 @@ async function upstream(path, method = 'GET') {
 }
 
 http.createServer(async (req, res) => {
-  const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'X-Bridge-Key' };
+  const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'X-Bridge-Key, X-Control-Mode' };
   if (req.method === 'OPTIONS') {
     res.writeHead(204, cors);
     res.end();
@@ -60,19 +56,39 @@ http.createServer(async (req, res) => {
   }
   try {
     if (req.method === 'GET' && req.url === '/state') {
-      const [status, functions, ship] = await Promise.all([
-        upstream('/api/v1/status'), upstream('/api/v1/ship/functions'), upstream('/api/v1/ship/status')
+      const [status, functions, ship, vitals] = await Promise.all([
+        upstream('/api/v1/status'), upstream('/api/v1/ship/functions'), upstream('/api/v1/ship/status'), upstream('/api/v1/vitals')
       ]);
-      reply(res, 200, { status, functions, ship }, cors);
+      reply(res, 200, { status, functions, ship, vitals }, cors);
     } else if (req.method === 'POST' && /^\/press\/[a-z]+$/.test(req.url)) {
       const name = req.url.slice('/press/'.length);
-      if (!Object.hasOwn(controls, name)) return reply(res, 404, { error: 'Unknown action' }, cors);
-      reply(res, 200, await upstream(controls[name], 'POST'), cors);
+      if (!Object.hasOwn(actions, name)) return reply(res, 404, { error: 'Unknown action' }, cors);
+      const action = actions[name];
+      if (!action.function && !action.command) return reply(res, 405, { error: 'Display-only action' }, cors);
+      const mode = req.headers['x-control-mode'] || 'hotkey';
+      if (mode === 'hotkey') {
+        if (!action.hotkey) return reply(res, 409, { error: 'No verified default hotkey for this action' }, cors);
+        if (process.platform !== 'win32') return reply(res, 501, { error: 'Hotkeys require Windows' }, cors);
+        if (hotkeyBusy) return reply(res, 409, { error: 'Another hotkey is in progress' }, cors);
+        hotkeyBusy = true;
+        try {
+          await execFileAsync('powershell.exe', ['-NoProfile', '-NonInteractive', '-File', path.join(__dirname, 'send-hotkey.ps1'), '-Action', action.hotkey], { timeout: 10000, windowsHide: true });
+        } finally {
+          hotkeyBusy = false;
+        }
+        reply(res, 200, { ok: true }, cors);
+      } else if (mode === 'api') {
+        const target = action.function ? `/api/v1/ship/functions/${action.function}/press` : `/api/v1/actions/${action.command}/trigger`;
+        reply(res, 200, await upstream(target, 'POST'), cors);
+      } else {
+        reply(res, 400, { error: 'Invalid control mode' }, cors);
+      }
     } else {
       reply(res, 404, { error: 'Not found' }, cors);
     }
   } catch (error) {
-    console.error('Telemetry request failed:', error.message);
-    reply(res, error.status || 502, { error: error.message }, cors);
+    const message = error.stderr ? String(error.stderr).trim().slice(0, 500) : error.message;
+    console.error('Telemetry request failed:', message);
+    reply(res, error.status || 502, { error: message }, cors);
   }
 }).listen(port, '127.0.0.1', () => console.log(`Bridge listening on http://127.0.0.1:${port}`));

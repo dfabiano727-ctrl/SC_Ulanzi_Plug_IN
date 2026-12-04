@@ -41,13 +41,25 @@ test('bridge authenticates and forwards only supported operations', async t => {
   await Promise.all([mock.ready, bridge.ready]);
   const base = `http://127.0.0.1:${bridgePort}`;
   const headers = { 'X-Bridge-Key': key };
+  const apiHeaders = { ...headers, 'X-Control-Mode': 'api' };
   assert.equal((await fetch(base + '/state')).status, 401);
   assert.equal((await fetch(base + '/press/notallowed', { method: 'POST', headers })).status, 404);
   const read = async () => (await fetch(base + '/state', { headers })).json();
-  assert.equal((await read()).functions.find(x => x.id === 'gear').state, 'on');
-  assert.equal((await fetch(base + '/press/gear', { method: 'POST', headers })).status, 200);
+  const initial = await read();
+  assert.equal(initial.functions.find(x => x.id === 'gear').state, 'on');
+  assert.equal(initial.functions.length, 18);
+  assert.equal(initial.ship.instruments.length, 15);
+  assert.equal(initial.vitals.length, 13);
+  assert.equal(initial.ship.annunciators.length, 10);
+  assert.equal((await fetch(base + '/press/instrumentspeed', { method: 'POST', headers })).status, 405);
+  assert.equal((await fetch(base + '/press/quantum', { method: 'POST', headers })).status, 409);
+  assert.equal((await fetch(base + '/press/gear', { method: 'POST', headers: { ...headers, 'X-Control-Mode': 'invalid' } })).status, 400);
+  if (process.platform !== 'win32') {
+    assert.equal((await fetch(base + '/press/gear', { method: 'POST', headers })).status, 501);
+  }
+  assert.equal((await fetch(base + '/press/gear', { method: 'POST', headers: apiHeaders })).status, 200);
   assert.equal((await read()).functions.find(x => x.id === 'gear').state, 'off');
-  assert.equal((await fetch(base + '/press/quantum', { method: 'POST', headers })).status, 200);
+  assert.equal((await fetch(base + '/press/quantum', { method: 'POST', headers: apiHeaders })).status, 200);
   assert.equal((await read()).ship.quantum.state, 'idle');
   mock.child.kill();
   await new Promise(resolve => mock.child.once('exit', resolve));

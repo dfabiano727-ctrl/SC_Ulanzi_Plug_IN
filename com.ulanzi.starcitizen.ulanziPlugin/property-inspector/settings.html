@@ -7,7 +7,9 @@
 <style>body{background:#1e1f22;color:#eee;font:14px sans-serif;padding:12px}input{box-sizing:border-box;width:100%;margin:8px 0;padding:8px}button{padding:8px}small{display:block;color:#bbb;margin-top:12px}</style>
 </head><body>
 <label for="key">Bridge key</label><input id="key" type="password" autocomplete="off">
-<button id="save">Save shared bridge key</button><span id="status"></span>
+<label for="mode">Control mode</label>
+<select id="mode"><option value="hotkey">LIVE: Windows hotkeys</option><option value="api">5.0: telemetry API</option></select>
+<button id="save">Save shared settings</button><span id="status"></span>
 <small>Use the same key as SC_BRIDGE_KEY. Stored in Ulanzi Studio settings.</small>
 <script>
 Utils.log = () => {};
@@ -15,6 +17,7 @@ $UD.onConnected(() => $UD.getGlobalSettings());
 $UD.onDidReceiveGlobalSettings(message => {
   const settings = message.payload || message.settings || message.param || {};
   document.getElementById('key').value = settings.bridgeKey || '';
+  document.getElementById('mode').value = settings.controlMode === 'api' ? 'api' : 'hotkey';
 });
 document.getElementById('save').onclick = () => {
   const bridgeKey = document.getElementById('key').value.trim();
@@ -22,7 +25,7 @@ document.getElementById('save').onclick = () => {
     document.getElementById('status').textContent = ' Use at least 24 characters.';
     return;
   }
-  $UD.setGlobalSettings({ bridgeKey });
+  $UD.setGlobalSettings({ bridgeKey, controlMode: document.getElementById('mode').value });
   document.getElementById('status').textContent = ' Saved';
 };
 $UD.connect();

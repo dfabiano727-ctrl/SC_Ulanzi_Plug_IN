@@ -5,18 +5,10 @@ Utils.log = () => {};
 
 const MAIN_UUID = 'com.ulanzi.starcitizen.mfd';
 const BRIDGE = 'http://127.0.0.1:2944';
-const definitions = {
-  atc:         { label: 'ATC', icon: 'atc', command: 'v_atc_request' },
-  gear:        { label: 'LANDING GEAR', icon: 'gear', function: 'gear' },
-  flightready: { label: 'FLIGHT READY', icon: 'flight', command: 'v_flightready' },
-  power:       { label: 'POWER', icon: 'power', function: 'power_main' },
-  engines:     { label: 'ENGINES', icon: 'engines', function: 'power_engines' },
-  shields:     { label: 'SHIELDS', icon: 'shield', function: 'power_shields' },
-  weapons:     { label: 'WEAPONS', icon: 'weapons', function: 'power_weapons' },
-  quantum:     { label: 'QUANTUM DRIVE', icon: 'quantum', command: 'v_toggle_qdrive_engagement' }
-};
+const definitions = window.SC_ACTIONS;
 const keys = new Map();
 let bridgeKey = '';
+let controlMode = 'hotkey';
 let snapshot = null;
 let socketReady = false;
 let reconnectTimer;
@@ -43,6 +35,17 @@ function status(name) {
   if (!snapshot) return { text: 'OFFLINE', active: false };
   if (snapshot.status.telemetry !== 'live') return { text: 'NO DATA', active: false };
   const def = definitions[name];
+  if (def.warning) {
+    const item = Array.isArray(snapshot.ship.annunciators) ? snapshot.ship.annunciators.find(x => x.id === def.warning) : null;
+    if (!item || !item.state || item.state === 'unknown') return { text: 'UNKNOWN', active: false };
+    return { text: item.state.toUpperCase(), active: item.state === 'nominal' };
+  }
+  if (def.instrument || def.vital) {
+    const list = def.instrument ? snapshot.ship.instruments : snapshot.vitals;
+    const item = Array.isArray(list) ? list.find(x => x.id === (def.instrument || def.vital)) : null;
+    if (!item || item.available === false || item.text == null || item.text === '—') return { text: 'UNKNOWN', active: false };
+    return { text: `${item.text}${item.unit ? ' ' + item.unit : ''}`.toUpperCase(), active: item.level === 'ok' };
+  }
   if (def.function) {
     const item = snapshot.functions.find(item => item.id === def.function);
     if (!item || typeof item.state !== 'string') return { text: 'UNKNOWN', active: false };
@@ -90,8 +93,11 @@ function icon(name, state) {
     c.arc(72, 54, 21, 0, Math.PI * 2); c.moveTo(72, 26); c.lineTo(72, 43); c.moveTo(72, 65); c.lineTo(72, 82); c.moveTo(44, 54); c.lineTo(61, 54); c.moveTo(83, 54); c.lineTo(100, 54);
   } else if (shape === 'quantum') {
     c.arc(72, 54, 22, 0, Math.PI * 2); c.moveTo(47, 68); c.lineTo(97, 40); c.moveTo(72, 42); c.lineTo(78, 54); c.lineTo(72, 66); c.lineTo(66, 54); c.closePath();
-  } else {
+  } else if (shape === 'atc') {
     c.moveTo(72, 34); c.lineTo(72, 76); c.moveTo(60, 76); c.lineTo(84, 76); c.moveTo(63, 43); c.quadraticCurveTo(53, 53, 63, 63); c.moveTo(81, 43); c.quadraticCurveTo(91, 53, 81, 63); c.moveTo(55, 35); c.quadraticCurveTo(39, 53, 55, 71); c.moveTo(89, 35); c.quadraticCurveTo(105, 53, 89, 71);
+  } else {
+    c.arc(72, 54, 25, 0, Math.PI * 2);
+    c.moveTo(58, 60); c.lineTo(65, 52); c.lineTo(72, 58); c.lineTo(85, 43);
   }
   c.stroke();
   c.textAlign = 'center';
@@ -118,8 +124,8 @@ function renderAll() { for (const context of keys.keys()) render(context); }
 async function request(path, options = {}) {
   const response = await fetch(BRIDGE + path, {
     ...options,
-    headers: { 'X-Bridge-Key': bridgeKey, ...(options.headers || {}) },
-    signal: AbortSignal.timeout(4000)
+    headers: { 'X-Bridge-Key': bridgeKey, 'X-Control-Mode': controlMode, ...(options.headers || {}) },
+    signal: AbortSignal.timeout(12000)
   });
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
@@ -134,7 +140,7 @@ async function poll() {
   const version = configurationVersion;
   try {
     const result = await request('/state');
-    if (!result.status || !Array.isArray(result.functions) || !result.ship) throw new Error('Invalid telemetry response');
+    if (!result.status || !Array.isArray(result.functions) || !result.ship || !Array.isArray(result.vitals)) throw new Error('Invalid telemetry response');
     if (version === configurationVersion) {
       snapshot = result;
       lastPollError = '';
@@ -154,7 +160,10 @@ async function poll() {
 
 async function press(context) {
   const entry = keys.get(context);
-  if (!entry || !entry.active || !snapshot || snapshot.status.telemetry !== 'live') {
+  if (!entry || !entry.active) return;
+  const action = definitions[entry.name];
+  if (action.instrument || action.vital || action.warning) return;
+  if (!bridgeKey || (controlMode === 'api' && (!snapshot || snapshot.status.telemetry !== 'live'))) {
     if (socketReady) $UD.showAlert(context);
     return;
   }
@@ -171,6 +180,7 @@ function configure(settings) {
   if (typeof settings?.bridgeKey !== 'string') return;
   configurationVersion++;
   bridgeKey = settings.bridgeKey.trim();
+  controlMode = settings.controlMode === 'api' ? 'api' : 'hotkey';
   snapshot = null;
   renderAll();
   poll();

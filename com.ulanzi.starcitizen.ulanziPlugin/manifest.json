@@ -3,19 +3,1160 @@
   "Name": "Star Citizen MFD",
   "Description": "Star Citizen telemetry and ship controls.",
   "Icon": "resources/icon.png",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "UUID": "com.ulanzi.starcitizen.mfd",
   "Type": "JavaScript",
   "CodePath": "plugin/app.html",
   "Actions": [
-    { "Name": "ATC", "UUID": "com.ulanzi.starcitizen.mfd.atc", "Icon": "resources/icon.png", "PropertyInspectorPath": "property-inspector/settings.html", "States": [{ "Name": "Default", "Image": "resources/icon.png" }], "Controllers": ["Keypad", "Encoder"], "Encoder": { "layout": "$UA1" } },
-    { "Name": "Landing Gear", "UUID": "com.ulanzi.starcitizen.mfd.gear", "Icon": "resources/icon.png", "PropertyInspectorPath": "property-inspector/settings.html", "States": [{ "Name": "Default", "Image": "resources/icon.png" }], "Controllers": ["Keypad", "Encoder"], "Encoder": { "layout": "$UA1" } },
-    { "Name": "Flight Ready", "UUID": "com.ulanzi.starcitizen.mfd.flightready", "Icon": "resources/icon.png", "PropertyInspectorPath": "property-inspector/settings.html", "States": [{ "Name": "Default", "Image": "resources/icon.png" }], "Controllers": ["Keypad", "Encoder"], "Encoder": { "layout": "$UA1" } },
-    { "Name": "Power", "UUID": "com.ulanzi.starcitizen.mfd.power", "Icon": "resources/icon.png", "PropertyInspectorPath": "property-inspector/settings.html", "States": [{ "Name": "Default", "Image": "resources/icon.png" }], "Controllers": ["Keypad", "Encoder"], "Encoder": { "layout": "$UA1" } },
-    { "Name": "Engines", "UUID": "com.ulanzi.starcitizen.mfd.engines", "Icon": "resources/icon.png", "PropertyInspectorPath": "property-inspector/settings.html", "States": [{ "Name": "Default", "Image": "resources/icon.png" }], "Controllers": ["Keypad", "Encoder"], "Encoder": { "layout": "$UA1" } },
-    { "Name": "Shields", "UUID": "com.ulanzi.starcitizen.mfd.shields", "Icon": "resources/icon.png", "PropertyInspectorPath": "property-inspector/settings.html", "States": [{ "Name": "Default", "Image": "resources/icon.png" }], "Controllers": ["Keypad", "Encoder"], "Encoder": { "layout": "$UA1" } },
-    { "Name": "Weapons", "UUID": "com.ulanzi.starcitizen.mfd.weapons", "Icon": "resources/icon.png", "PropertyInspectorPath": "property-inspector/settings.html", "States": [{ "Name": "Default", "Image": "resources/icon.png" }], "Controllers": ["Keypad", "Encoder"], "Encoder": { "layout": "$UA1" } },
-    { "Name": "Quantum Drive", "UUID": "com.ulanzi.starcitizen.mfd.quantum", "Icon": "resources/icon.png", "PropertyInspectorPath": "property-inspector/settings.html", "States": [{ "Name": "Default", "Image": "resources/icon.png" }], "Controllers": ["Keypad", "Encoder"], "Encoder": { "layout": "$UA1" } }
+    {
+      "Name": "ATC",
+      "UUID": "com.ulanzi.starcitizen.mfd.atc",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "Landing Gear",
+      "UUID": "com.ulanzi.starcitizen.mfd.gear",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "Flight Ready",
+      "UUID": "com.ulanzi.starcitizen.mfd.flightready",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "Power",
+      "UUID": "com.ulanzi.starcitizen.mfd.power",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "Engines",
+      "UUID": "com.ulanzi.starcitizen.mfd.engines",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "Shields",
+      "UUID": "com.ulanzi.starcitizen.mfd.shields",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "Weapons",
+      "UUID": "com.ulanzi.starcitizen.mfd.weapons",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "Quantum Drive",
+      "UUID": "com.ulanzi.starcitizen.mfd.quantum",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "MOBIGLAS",
+      "UUID": "com.ulanzi.starcitizen.mfd.mobiglas",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "LIGHTS",
+      "UUID": "com.ulanzi.starcitizen.mfd.functionlights",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "VTOL",
+      "UUID": "com.ulanzi.starcitizen.mfd.functionvtol",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "TRANSFORM",
+      "UUID": "com.ulanzi.starcitizen.mfd.functiontransform",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "DECOUPLED",
+      "UUID": "com.ulanzi.starcitizen.mfd.functiondecoupled",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "G-SAFE",
+      "UUID": "com.ulanzi.starcitizen.mfd.functiongsafe",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "CRUISE",
+      "UUID": "com.ulanzi.starcitizen.mfd.functioncruise",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "PROXIMITY",
+      "UUID": "com.ulanzi.starcitizen.mfd.functionproximity",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "ESP",
+      "UUID": "com.ulanzi.starcitizen.mfd.functionesp",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "ADVANCED HUD",
+      "UUID": "com.ulanzi.starcitizen.mfd.functionadvancedhud",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "NIGHT VISION",
+      "UUID": "com.ulanzi.starcitizen.mfd.functionnightvision",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "NAV / SCM",
+      "UUID": "com.ulanzi.starcitizen.mfd.functionmasternav",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "DOORS",
+      "UUID": "com.ulanzi.starcitizen.mfd.functiondoorsclosed",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "DOOR LOCKS",
+      "UUID": "com.ulanzi.starcitizen.mfd.functiondoorslocked",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "SHIELD LEVEL",
+      "UUID": "com.ulanzi.starcitizen.mfd.instrumentshields",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "HULL",
+      "UUID": "com.ulanzi.starcitizen.mfd.instrumenthull",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "DECOYS",
+      "UUID": "com.ulanzi.starcitizen.mfd.instrumentdecoys",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "NOISE",
+      "UUID": "com.ulanzi.starcitizen.mfd.instrumentnoise",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "WEAPONS READY",
+      "UUID": "com.ulanzi.starcitizen.mfd.instrumentweaponsready",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "WEAPON GROUP",
+      "UUID": "com.ulanzi.starcitizen.mfd.instrumentweapongroup",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "GIMBALS",
+      "UUID": "com.ulanzi.starcitizen.mfd.instrumentgimbals",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "HYDROGEN FUEL",
+      "UUID": "com.ulanzi.starcitizen.mfd.instrumenthydrogen",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "QUANTUM FUEL",
+      "UUID": "com.ulanzi.starcitizen.mfd.instrumentquantum",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "SPEED",
+      "UUID": "com.ulanzi.starcitizen.mfd.instrumentspeed",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "VERTICAL SPEED",
+      "UUID": "com.ulanzi.starcitizen.mfd.instrumentverticalspeed",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "RADAR ALTITUDE",
+      "UUID": "com.ulanzi.starcitizen.mfd.instrumentradaraltitude",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "HEADING",
+      "UUID": "com.ulanzi.starcitizen.mfd.instrumentheading",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "G-FORCE",
+      "UUID": "com.ulanzi.starcitizen.mfd.instrumentgforce",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "BOOST",
+      "UUID": "com.ulanzi.starcitizen.mfd.instrumentboost",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "HEALTH",
+      "UUID": "com.ulanzi.starcitizen.mfd.vitalhealth",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "OXYGEN",
+      "UUID": "com.ulanzi.starcitizen.mfd.vitaloxygen",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "HUNGER",
+      "UUID": "com.ulanzi.starcitizen.mfd.vitalhunger",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "THIRST",
+      "UUID": "com.ulanzi.starcitizen.mfd.vitalthirst",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "BODY TEMP",
+      "UUID": "com.ulanzi.starcitizen.mfd.vitalbodytemperature",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "OUTSIDE TEMP",
+      "UUID": "com.ulanzi.starcitizen.mfd.vitalexternaltemperature",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "HEART RATE",
+      "UUID": "com.ulanzi.starcitizen.mfd.vitalheartrate",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "GRAVITY",
+      "UUID": "com.ulanzi.starcitizen.mfd.vitalgravity",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "PRESSURE",
+      "UUID": "com.ulanzi.starcitizen.mfd.vitalpressure",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "RADIATION",
+      "UUID": "com.ulanzi.starcitizen.mfd.vitalradiation",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "INTOXICATION",
+      "UUID": "com.ulanzi.starcitizen.mfd.vitalintoxication",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "BREATHABLE",
+      "UUID": "com.ulanzi.starcitizen.mfd.vitalbreathable",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "BALANCE",
+      "UUID": "com.ulanzi.starcitizen.mfd.vitalbalance",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "POWER WARNING",
+      "UUID": "com.ulanzi.starcitizen.mfd.warningpwr",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "WEAPON WARNING",
+      "UUID": "com.ulanzi.starcitizen.mfd.warningwpn",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "THRUSTER WARNING",
+      "UUID": "com.ulanzi.starcitizen.mfd.warningthr",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "SHIELD WARNING",
+      "UUID": "com.ulanzi.starcitizen.mfd.warningshld",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "COOLING WARNING",
+      "UUID": "com.ulanzi.starcitizen.mfd.warningcool",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "QUANTUM WARNING",
+      "UUID": "com.ulanzi.starcitizen.mfd.warningqdrv",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "RADAR WARNING",
+      "UUID": "com.ulanzi.starcitizen.mfd.warningradr",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "PROXIMITY WARNING",
+      "UUID": "com.ulanzi.starcitizen.mfd.warningprox",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "HIT WARNING",
+      "UUID": "com.ulanzi.starcitizen.mfd.warninghit",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    },
+    {
+      "Name": "MISSILE WARNING",
+      "UUID": "com.ulanzi.starcitizen.mfd.warningmisl",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/icon.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      }
+    }
   ],
-  "OS": [{ "Platform": "windows", "MinimumVersion": "10" }, { "Platform": "mac", "MinimumVersion": "10.11" }]
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "10.11"
+    }
+  ]
 }
