@@ -46,6 +46,18 @@ node telemetry-bridge.js
 
 The bridge deliberately accepts only a loopback telemetry origin, whitelisted routes, and requests carrying the bridge key. Treat the key as a password: anyone who has it can issue the allowed ship commands from the same machine. The plugin and bridge must run on the same machine; the URL inside the plugin is fixed to port 2944.
 
+## Optional: start when Star Citizen starts
+
+On Windows, `setup-game-watcher.cmd` installs a per-user Startup shortcut and starts a small background watcher. It checks for `StarCitizen.exe` every five seconds, starts Sokren and the bridge when the game starts, and stops only the processes it started when the game exits. It uses a healthy, authenticated Sokren or bridge that was already running without taking ownership of it. If a port is occupied by a service it cannot authenticate, it reports an error instead of killing or replacing it.
+
+1. Keep this workspace and `sc-telemetry-web.exe` in stable locations. Install Node.js, Ulanzi Studio, and the plugin as above. Make sure Sokren is configured on port 8743 and your external token has the required rights.
+2. Double-click `setup-game-watcher.cmd` from the workspace. Confirm the Sokren executable path, then paste your Sokren external token and your existing Ulanzi bridge key when prompted; input is hidden. You can instead choose a new bridge key of at least 24 characters and save that same key in Ulanzi Studio. Never put either secret in a chat.
+3. Keep Ulanzi Studio running. Launch the game normally through RSI Launcher. The watcher starts Sokren without opening its browser and launches the bridge when it detects the game. If Sokren or a bridge you started manually was already running, the watcher leaves it running after game exit.
+
+The watcher stores the token and bridge key encrypted with Windows user-bound DPAPI under `%LOCALAPPDATA%\SC-Ulanzi-Watcher`, restricted to your Windows account. The bridge key also remains in Ulanzi Studio's settings. The Startup shortcut launches its own PowerShell process with `-ExecutionPolicy Bypass`, inherited by the bridge's hotkey helper; it does not change the system-wide execution policy. Organization-enforced policy can still block it. Logs and errors are in `%LOCALAPPDATA%\SC-Ulanzi-Watcher\watcher.log`; no secrets are intentionally logged. The watcher does not start Ulanzi Studio or the RSI Launcher, and no administrator rights are needed.
+
+To disable automatic startup, open the Windows Startup folder (`shell:startup` in File Explorer) and delete only `SC Ulanzi Game Watcher.lnk`, then sign out and back in. This does not remove your encrypted settings; to remove them too, delete `%LOCALAPPDATA%\SC-Ulanzi-Watcher\config.json` after the watcher has stopped. If you move the workspace or change credentials, disable the shortcut, sign out and back in to stop the old watcher, and run setup again. The watcher requires your Windows user session to be signed in.
+
 ## Mock and simulator
 
 Set the same `SC_TELEMETRY_TOKEN` for `node mock-telemetry.js` and `node telemetry-bridge.js`; use the default telemetry URL. The mock listens on `127.0.0.1:2943` and never connects to the game. Do not run it on a machine where the real service uses that port.
@@ -54,4 +66,4 @@ Run `node setup-simulator.js` once, then `node _refs/UlanziDeckPlugin-SDK/Ulanzi
 
 The simulator does not simulate page switches automatically; use its manual `setactive` event to test them. Final D200X display and encoder behavior require Ulanzi Studio and hardware.
 
-Run `node --test test-plugin.js test-telemetry.js` to exercise the plugin, mock and bridge without a game connection. The mock simulates API actions; it does not send hotkeys.
+Run `node --test test-plugin.js test-telemetry.js test-game-watcher.js` to exercise the plugin, mock, bridge and watcher lifecycle without a game connection. The mock simulates API actions; it does not send hotkeys.

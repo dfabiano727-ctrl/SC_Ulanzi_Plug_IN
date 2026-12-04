@@ -44,7 +44,15 @@ function status(name) {
     const list = def.instrument ? snapshot.ship.instruments : snapshot.vitals;
     const item = Array.isArray(list) ? list.find(x => x.id === (def.instrument || def.vital)) : null;
     if (!item || item.available === false || item.text == null || item.text === '—') return { text: 'UNKNOWN', active: false };
-    return { text: `${item.text}${item.unit ? ' ' + item.unit : ''}`.toUpperCase(), active: item.level === 'ok' };
+    const percent = typeof item.percent === 'number' && Number.isFinite(item.percent)
+      ? Math.max(0, Math.min(100, item.percent)) : null;
+    const unit = String(item.unit || '').toUpperCase();
+    return {
+      text: `${item.text}${unit ? ' ' + unit : ''}`.toUpperCase(),
+      value: `${item.text}${unit === '%' ? '%' : ''}`.toUpperCase(),
+      unit: unit === '%' ? '' : unit,
+      active: item.level === 'ok', percent
+    };
   }
   if (def.function) {
     const item = snapshot.functions.find(item => item.id === def.function);
@@ -69,6 +77,37 @@ function icon(name, state) {
   const c = canvas.getContext('2d');
   c.fillStyle = '#000000';
   c.fillRect(0, 0, 144, 144);
+  const definition = definitions[name];
+  if (definition.instrument || definition.vital) {
+    c.strokeStyle = state.active ? '#22C55E' : '#F59E0B';
+    c.lineWidth = 2;
+    c.strokeRect(5, 5, 134, 134);
+    c.textAlign = 'left';
+    c.fillStyle = '#ffffff';
+    c.shadowColor = '#ffffff';
+    c.shadowBlur = 3;
+    c.font = 'bold 12px sans-serif';
+    c.fillText(definition.label, 14, 28, state.unit ? 82 : 116);
+    if (state.unit) {
+      c.textAlign = 'right';
+      c.fillStyle = '#F59E0B';
+      c.shadowBlur = 0;
+      c.fillText(state.unit, 130, 28, 30);
+    }
+    c.shadowBlur = 0;
+    c.textAlign = 'center';
+    c.fillStyle = '#ffffff';
+    const value = state.value || state.text;
+    c.font = `bold ${value.length > 8 ? 24 : value.length > 6 ? 30 : value.length > 4 ? 40 : 48}px sans-serif`;
+    c.fillText(value, 72, 87, 118);
+    if (state.percent != null) {
+      c.fillStyle = '#26302b';
+      c.fillRect(14, 111, 116, 5);
+      c.fillStyle = state.active ? '#22C55E' : '#F59E0B';
+      c.fillRect(14, 111, 116 * state.percent / 100, 5);
+    }
+    return canvas.toDataURL('image/png').split(',')[1];
+  }
   c.strokeStyle = state.active ? '#22C55E' : '#F59E0B';
   c.lineWidth = 3;
   c.lineCap = 'round';

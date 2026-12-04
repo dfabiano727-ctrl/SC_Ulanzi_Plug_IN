@@ -10,10 +10,10 @@ const actions = require('./com.ulanzi.starcitizen.ulanziPlugin/plugin/catalog.js
 const states = Object.fromEntries(Object.values(actions).filter(a => a.function).map(a => [a.function, 'off']));
 Object.assign(states, { gear: 'on', power_main: 'on', power_engines: 'on', power_shields: 'on' });
 const instruments = Object.values(actions).filter(a => a.instrument).map(a => ({
-  id: a.instrument, label: a.label, text: '42', unit: a.instrument === 'speed' ? 'm/s' : '%', level: 'ok'
+  id: a.instrument, label: a.label, text: '42', unit: a.instrument === 'speed' ? 'm/s' : '%', ...(a.instrument === 'speed' ? {} : { percent: 42 }), level: 'ok'
 }));
 const vitals = Object.values(actions).filter(a => a.vital).map(a => ({
-  id: a.vital, label: a.label, available: true, text: '80', unit: '%', level: 'ok'
+  id: a.vital, label: a.label, available: true, text: '80', unit: '%', percent: 80, level: 'ok'
 }));
 const annunciators = Object.values(actions).filter(a => a.warning).map(a => ({
   id: a.warning, label: a.label, state: 'nominal', flashing: false
