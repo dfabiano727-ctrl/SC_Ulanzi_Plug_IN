@@ -24,7 +24,7 @@ The bridge deliberately accepts only a loopback telemetry origin, whitelisted ro
 
 Set the same `SC_TELEMETRY_TOKEN` for `node mock-telemetry.js` and `node telemetry-bridge.js`; use the default telemetry URL. The mock listens on `127.0.0.1:2943` and never connects to the game. Do not run it on a machine where the real service uses that port.
 
-Run `node setup-simulator.js` once, then `node _refs/UlanziDeckPlugin-SDK/UlanziDeckSimulator/app.js`. Open `http://127.0.0.1:39069`, then open the main-service URL shown by the simulator (it does not start HTML main services itself). Drag actions onto keys and configure the bridge key in the inspector. Simulator settings are in-memory only. The setup applies `simulator.patch` to fix broken global-settings handling, redact global-setting contents from logs, and bind the simulator to loopback only. The plugin is linked into the simulator; on Windows, the setup creates a directory junction.
+Run `node setup-simulator.js` once, then `node _refs/UlanziDeckPlugin-SDK/UlanziDeckSimulator/app.js`. Open `http://127.0.0.1:39069`, then open the main-service URL shown by the simulator (it does not start HTML main services itself). Drag actions onto keys and configure the bridge key in the inspector. Simulator settings are in-memory only. The setup applies patches to fix global-settings and image handling, redact global-setting contents from logs, and bind the simulator to loopback only. The plugin is linked into the simulator; on Windows, the setup creates a directory junction.
 
 The simulator does not simulate page switches automatically; use its manual `setactive` event to test them. Final D200X display and encoder behavior require Ulanzi Studio and hardware.
 

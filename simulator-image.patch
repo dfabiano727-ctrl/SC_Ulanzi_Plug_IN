@@ -1,0 +1,15 @@
+diff --git a/UlanziDeckSimulator/static/assets/index.js b/UlanziDeckSimulator/static/assets/index.js
+index d7f969e..b15bed6 100644
+--- a/UlanziDeckSimulator/static/assets/index.js
++++ b/UlanziDeckSimulator/static/assets/index.js
+@@ -131,7 +131,7 @@ function setStateIcon(iconData) {
+   if (type === 0) {
+     //本地文件,状态列表
+     src = `./${plugin}/${actionData.States[data.state].Image}`
+   } else if ( type === 1) {
+     //base64
+-    src = data.data
++    src = data.data.startsWith('data:') ? data.data : `data:image/png;base64,${data.data}`
+   } else if ( type === 3) {
+     //gif base64
+     src = data.gifdata

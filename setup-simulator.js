@@ -32,11 +32,13 @@ for (const [name, url, commit] of repositories) {
 
 const sdk = path.join(refs, 'UlanziDeckPlugin-SDK');
 run('git', ['-C', sdk, '-c', 'submodule.plugin-common-html.url=https://github.com/UlanziTechnology/plugin-common-html.git', 'submodule', 'update', '--init', 'common-html']);
-const patch = path.join(root, 'simulator.patch');
-const reverse = spawnSync('git', ['-C', sdk, 'apply', '--reverse', '--check', patch], { stdio: 'ignore' });
-if (reverse.status !== 0) {
-  run('git', ['-C', sdk, 'apply', '--check', patch]);
-  run('git', ['-C', sdk, 'apply', patch]);
+for (const name of ['simulator.patch', 'simulator-image.patch']) {
+  const patch = path.join(root, name);
+  const reverse = spawnSync('git', ['-C', sdk, 'apply', '--reverse', '--check', patch], { stdio: 'ignore' });
+  if (reverse.status !== 0) {
+    run('git', ['-C', sdk, 'apply', '--check', patch]);
+    run('git', ['-C', sdk, 'apply', patch]);
+  }
 }
 const simulator = path.join(sdk, 'UlanziDeckSimulator');
 const link = path.join(simulator, 'plugins', 'com.ulanzi.starcitizen.ulanziPlugin');
