@@ -1,0 +1,49 @@
+diff --git a/UlanziDeckSimulator/app.js b/UlanziDeckSimulator/app.js
+index 711c1de..ec732ad 100644
+--- a/UlanziDeckSimulator/app.js
++++ b/UlanziDeckSimulator/app.js
+@@ -64,7 +64,7 @@ wsServer.on('connection', (ws,msg) => {
+ });
+ 
+ 
+-server.listen(serverPort,()=>{
++server.listen(serverPort,'127.0.0.1',()=>{
+     console.log(`server started and run http://127.0.0.1:${serverPort}`);
+ });
+ 
+diff --git a/UlanziDeckSimulator/server/clients.js b/UlanziDeckSimulator/server/clients.js
+index 177b0b6..ea7bcac 100644
+--- a/UlanziDeckSimulator/server/clients.js
++++ b/UlanziDeckSimulator/server/clients.js
+@@ -230,14 +230,12 @@ export default class Clients extends EventEmitter {
+             }))
+           }
+ 
+-          this.log(`${isMainSend?'插件主服务':context} 发送 [setGlobalSettings] 设置全局参数 事件。上位机将通过 ${forwardCmd} 事件转发到${isMainSend?'所有同插件下的action':'插件主服务'}。以下是发送的数据：`,JSON.stringify({
+-            "cmd": forwardCmd,
+-            "settings":oldParam
+-          }))
++          this.log('Global settings updated (contents redacted).')
+ 
+         }
+         if(data.cmd === 'getGlobalSettings'){
+           const forwardCmd = 'didReceiveGlobalSettings'
++          const { uuid, actionid, key } = data;
+           const mainUuid = this.getMainUuid(data.uuid)
+           const oldParam = this.contextDatas[mainUuid]
+           client.send(JSON.stringify({
+@@ -249,13 +247,7 @@ export default class Clients extends EventEmitter {
+           }))
+ 
+           const isMainSend = this.clientList[mainUuid] == client  // 判断是不是主服务发送的
+-          this.log(`${isMainSend?'插件主服务':context} 发送 [getGlobalSettings]获取全局参数 事件。上位机将通过 ${forwardCmd} 事件发送全局设置参数到请求端。以下是发送的数据：`,JSON.stringify({
+-            "cmd": forwardCmd,
+-            uuid,
+-            actionid,
+-            key,
+-            "settings":oldParam
+-          }))
++          this.log('Global settings requested (contents redacted).')
+         }
+ 
+       });

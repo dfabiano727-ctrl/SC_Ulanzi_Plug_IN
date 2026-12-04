@@ -1,0 +1,21 @@
+{
+  "Author": "SC Ulanzi",
+  "Name": "Star Citizen MFD",
+  "Description": "Star Citizen telemetry and ship controls.",
+  "Icon": "resources/icon.png",
+  "Version": "1.0.0",
+  "UUID": "com.ulanzi.starcitizen.mfd",
+  "Type": "JavaScript",
+  "CodePath": "plugin/app.html",
+  "Actions": [
+    { "Name": "ATC", "UUID": "com.ulanzi.starcitizen.mfd.atc", "Icon": "resources/icon.png", "PropertyInspectorPath": "property-inspector/settings.html", "States": [{ "Name": "Default", "Image": "resources/icon.png" }], "Controllers": ["Keypad", "Encoder"], "Encoder": { "layout": "$UA1" } },
+    { "Name": "Landing Gear", "UUID": "com.ulanzi.starcitizen.mfd.gear", "Icon": "resources/icon.png", "PropertyInspectorPath": "property-inspector/settings.html", "States": [{ "Name": "Default", "Image": "resources/icon.png" }], "Controllers": ["Keypad", "Encoder"], "Encoder": { "layout": "$UA1" } },
+    { "Name": "Flight Ready", "UUID": "com.ulanzi.starcitizen.mfd.flightready", "Icon": "resources/icon.png", "PropertyInspectorPath": "property-inspector/settings.html", "States": [{ "Name": "Default", "Image": "resources/icon.png" }], "Controllers": ["Keypad", "Encoder"], "Encoder": { "layout": "$UA1" } },
+    { "Name": "Power", "UUID": "com.ulanzi.starcitizen.mfd.power", "Icon": "resources/icon.png", "PropertyInspectorPath": "property-inspector/settings.html", "States": [{ "Name": "Default", "Image": "resources/icon.png" }], "Controllers": ["Keypad", "Encoder"], "Encoder": { "layout": "$UA1" } },
+    { "Name": "Engines", "UUID": "com.ulanzi.starcitizen.mfd.engines", "Icon": "resources/icon.png", "PropertyInspectorPath": "property-inspector/settings.html", "States": [{ "Name": "Default", "Image": "resources/icon.png" }], "Controllers": ["Keypad", "Encoder"], "Encoder": { "layout": "$UA1" } },
+    { "Name": "Shields", "UUID": "com.ulanzi.starcitizen.mfd.shields", "Icon": "resources/icon.png", "PropertyInspectorPath": "property-inspector/settings.html", "States": [{ "Name": "Default", "Image": "resources/icon.png" }], "Controllers": ["Keypad", "Encoder"], "Encoder": { "layout": "$UA1" } },
+    { "Name": "Weapons", "UUID": "com.ulanzi.starcitizen.mfd.weapons", "Icon": "resources/icon.png", "PropertyInspectorPath": "property-inspector/settings.html", "States": [{ "Name": "Default", "Image": "resources/icon.png" }], "Controllers": ["Keypad", "Encoder"], "Encoder": { "layout": "$UA1" } },
+    { "Name": "Quantum Drive", "UUID": "com.ulanzi.starcitizen.mfd.quantum", "Icon": "resources/icon.png", "PropertyInspectorPath": "property-inspector/settings.html", "States": [{ "Name": "Default", "Image": "resources/icon.png" }], "Controllers": ["Keypad", "Encoder"], "Encoder": { "layout": "$UA1" } }
+  ],
+  "OS": [{ "Platform": "windows", "MinimumVersion": "10" }, { "Platform": "mac", "MinimumVersion": "10.11" }]
+}
