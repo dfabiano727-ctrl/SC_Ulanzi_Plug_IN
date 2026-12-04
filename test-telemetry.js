@@ -54,6 +54,14 @@ test('bridge authenticates and forwards only supported operations', async t => {
   assert.equal((await fetch(base + '/press/instrumentspeed', { method: 'POST', headers })).status, 405);
   assert.equal((await fetch(base + '/press/quantum', { method: 'POST', headers })).status, 409);
   assert.equal((await fetch(base + '/press/gear', { method: 'POST', headers: { ...headers, 'X-Control-Mode': 'invalid' } })).status, 400);
+  for (const name of ['powerenginesup', 'powerenginesdown', 'powershieldsup', 'powershieldsdown', 'powerweaponsup', 'powerweaponsdown']) {
+    const result = await fetch(base + '/press/' + name, { method: 'POST', headers: apiHeaders });
+    assert.equal(result.status, 409);
+    assert.match((await result.json()).error, /only in LIVE hotkey mode/);
+    if (process.platform !== 'win32') {
+      assert.equal((await fetch(base + '/press/' + name, { method: 'POST', headers })).status, 501);
+    }
+  }
   if (process.platform !== 'win32') {
     assert.equal((await fetch(base + '/press/gear', { method: 'POST', headers })).status, 501);
   }

@@ -13,6 +13,8 @@ When upgrading an existing installation, fully quit Ulanzi Studio, replace its i
 
 The plugin has the 18 Sokren ship functions, all 15 ship instruments, 10 ship warning lights, all 13 character vitals, plus ATC, Flight Ready, Quantum Drive and mobiGlas. Telemetry-only buttons include speed, radar altitude, hydrogen and quantum fuel, boost, health, oxygen, hunger, thirst, body and outside temperature, heart rate, gravity, pressure, radiation, intoxication, breathable atmosphere and balance. Values unavailable in the game or on the current ship show `UNKNOWN`; being outside the ship can make ship readings unavailable. Character vitals need the token's character-read permission as well as ship-read permission.
 
+Icons use cyan for flight and navigation, blue for ship systems, amber for fuel and resources, purple for character vitals, and white for communications and tools. Control status is green for on, red for off, and amber while moving; unavailable or unknown status is neutral. Warning lights use amber for minor and red for major alerts. Telemetry bars use the group color normally and amber or red when the reported level is a warning or critical.
+
 ### LIVE hotkeys
 
 Hotkey mode is Windows-only and sends input **only when Star Citizen is the active window**. A press is refused if the game is not focused, a modifier key is held, another hotkey is in progress, Windows blocks input, or no verified default mapping exists. The bridge logs the reason and the deck shows an alert. If the game runs as administrator, the bridge may also need the same elevation. Do not run it elevated unless necessary.
@@ -28,8 +30,13 @@ These are default US keyboard mappings; changes to your in-game bindings or Star
 | Lights / VTOL / decoupled | L / K / C |
 | Cruise / NAV-SCM mode | Left Alt+C / hold B |
 | mobiGlas | F1 |
+| Power allocation: weapons + / - | F5 / Left Alt+F5 |
+| Power allocation: engines + / - | F6 / Left Alt+F6 |
+| Power allocation: shields + / - | F7 / Left Alt+F7 |
 
 Other ship-function buttons still show telemetry, but their LIVE presses report **no verified default hotkey** rather than guessing. In particular, Quantum Drive has no LIVE press mapping: changing master mode and engaging quantum travel are different operations. Use the game's bindings for these actions. Check your in-game binding menu before using the shortcuts, especially when using custom profiles or a non-US keyboard. These defaults are based on [Star Citizen keybinds](https://starcitizenhelp.com/game-guides/keybinds); they are not configurable through this plugin yet.
+
+The six power-allocation actions are separate keypad buttons; each tap sends one increase or decrease shortcut in LIVE hotkey mode. They do not operate in API mode or report the current pip count. The referenced Sokren ship-status response and extracted game schema expose system power on/off, but no allocation-pip count was found; availability on future game versions is unverified. These actions do not change the existing system on/off controls.
 
 ### 5.0 API mode
 

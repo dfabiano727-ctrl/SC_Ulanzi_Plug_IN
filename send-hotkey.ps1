@@ -1,6 +1,6 @@
 param(
   [Parameter(Mandatory = $true)]
-  [ValidateSet('atc', 'gear', 'flightready', 'power', 'engines', 'shields', 'weapons', 'lights', 'vtol', 'decoupled', 'cruise', 'masternav', 'mobiglas')]
+  [ValidateSet('atc', 'gear', 'flightready', 'power', 'engines', 'shields', 'weapons', 'lights', 'vtol', 'decoupled', 'cruise', 'masternav', 'mobiglas', 'powerenginesup', 'powerenginesdown', 'powershieldsup', 'powershieldsdown', 'powerweaponsup', 'powerweaponsdown')]
   [string]$Action
 )
 $ErrorActionPreference = 'Stop'
@@ -80,6 +80,12 @@ $bindings = @{
   cruise = @(0x2e, 0x38, $false, 70)
   masternav = @(0x30, 0, $false, 1200)
   mobiglas = @(0x3b, 0, $false, 70)
+  powerweaponsup = @(0x3f, 0, $false, 70)
+  powerweaponsdown = @(0x3f, 0x38, $false, 70)
+  powerenginesup = @(0x40, 0, $false, 70)
+  powerenginesdown = @(0x40, 0x38, $false, 70)
+  powershieldsup = @(0x41, 0, $false, 70)
+  powershieldsdown = @(0x41, 0x38, $false, 70)
 }
 $binding = $bindings[$Action]
 [StarCitizenHotkey]::Press($binding[0], $binding[1], $binding[2], $binding[3])

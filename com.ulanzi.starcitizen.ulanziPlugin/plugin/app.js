@@ -6,6 +6,10 @@ Utils.log = () => {};
 const MAIN_UUID = 'com.ulanzi.starcitizen.mfd';
 const BRIDGE = 'http://127.0.0.1:2944';
 const definitions = window.SC_ACTIONS;
+const colors = { flight: '#38BDF8', systems: '#60A5FA', resources: '#F59E0B', vitals: '#C084FC', tools: '#F3F4F6', on: '#22C55E', off: '#EF4444', caution: '#F59E0B', neutral: '#F3F4F6' };
+const flightFunctions = new Set(['gear', 'vtol', 'transform', 'decoupled', 'gsafe', 'cruise', 'proximity', 'esp', 'master_nav']);
+const flightInstruments = new Set(['speed', 'vertical_speed', 'radar_altitude', 'heading', 'g_force', 'boost']);
+const resourceInstruments = new Set(['hydrogen', 'quantum', 'decoys', 'noise']);
 const keys = new Map();
 let bridgeKey = '';
 let controlMode = 'hotkey';
@@ -15,6 +19,15 @@ let reconnectTimer;
 let polling = false;
 let configurationVersion = 0;
 let lastPollError = '';
+
+function categoryColor(name, def) {
+  if (def.warning) return colors.caution;
+  if (def.vital) return colors.vitals;
+  if (def.instrument) return flightInstruments.has(def.instrument) ? colors.flight : resourceInstruments.has(def.instrument) ? colors.resources : colors.systems;
+  if (name === 'atc' || name === 'mobiglas') return colors.tools;
+  if (name === 'flightready' || name === 'quantum' || flightFunctions.has(def.function)) return colors.flight;
+  return colors.systems;
+}
 
 function kind(context) {
   const uuid = (context || '').split('___')[0];
@@ -32,13 +45,14 @@ function remember(message) {
 
 function status(name) {
   if (!bridgeKey) return { text: 'SET KEY', active: false };
+  const def = definitions[name];
+  if (def.hotkeyOnly) return { text: controlMode === 'hotkey' ? 'HOTKEY' : 'LIVE ONLY', active: false };
   if (!snapshot) return { text: 'OFFLINE', active: false };
   if (snapshot.status.telemetry !== 'live') return { text: 'NO DATA', active: false };
-  const def = definitions[name];
   if (def.warning) {
     const item = Array.isArray(snapshot.ship.annunciators) ? snapshot.ship.annunciators.find(x => x.id === def.warning) : null;
     if (!item || !item.state || item.state === 'unknown') return { text: 'UNKNOWN', active: false };
-    return { text: item.state.toUpperCase(), active: item.state === 'nominal' };
+    return { text: item.state.toUpperCase(), tone: item.state === 'major' ? 'off' : item.state === 'minor' ? 'caution' : item.state === 'nominal' ? 'on' : 'neutral' };
   }
   if (def.instrument || def.vital) {
     const list = def.instrument ? snapshot.ship.instruments : snapshot.vitals;
@@ -51,7 +65,7 @@ function status(name) {
       text: `${item.text}${unit ? ' ' + unit : ''}`.toUpperCase(),
       value: `${item.text}${unit === '%' ? '%' : ''}`.toUpperCase(),
       unit: unit === '%' ? '' : unit,
-      active: item.level === 'ok', percent
+      level: item.level, percent
     };
   }
   if (def.function) {
@@ -61,12 +75,13 @@ function status(name) {
     const text = item.state === 'unknown' ? 'UNKNOWN' :
       item.state === 'unavailable' ? 'N/A' :
       item.state.startsWith('moving-') ? 'MOVING' : (item.word || item.state).toUpperCase();
-    return { text, active };
+    const tone = item.state === 'on' ? 'on' : item.state === 'off' ? 'off' : item.state.startsWith('moving-') ? 'caution' : 'neutral';
+    return { text, active, tone };
   }
   if (name === 'quantum') {
     const quantum = snapshot.ship.quantum;
     if (!quantum || quantum.state === 'unknown') return { text: 'UNKNOWN', active: false };
-    return { text: String(quantum.label || quantum.state).toUpperCase(), active: !['off', 'unknown'].includes(quantum.state) };
+    return { text: String(quantum.label || quantum.state).toUpperCase(), active: quantum.state !== 'off', tone: quantum.state === 'off' ? 'off' : 'on' };
   }
   return { text: 'COMMAND', active: false };
 }
@@ -78,44 +93,52 @@ function icon(name, state) {
   c.fillStyle = '#000000';
   c.fillRect(0, 0, 144, 144);
   const definition = definitions[name];
+  const accent = definition.warning ? colors[state.tone] || colors.neutral : categoryColor(name, definition);
+  c.strokeStyle = accent;
+  c.lineWidth = 2;
+  c.strokeRect(4, 4, 136, 136);
+  c.textAlign = 'left';
+  c.fillStyle = '#ffffff';
+  c.font = 'bold 15px sans-serif';
+  c.fillText(definition.label, 12, 26, state.unit ? 80 : 120);
   if (definition.instrument || definition.vital) {
-    c.strokeStyle = state.active ? '#22C55E' : '#F59E0B';
-    c.lineWidth = 2;
-    c.strokeRect(5, 5, 134, 134);
-    c.textAlign = 'left';
-    c.fillStyle = '#ffffff';
-    c.shadowColor = '#ffffff';
-    c.shadowBlur = 3;
-    c.font = 'bold 12px sans-serif';
-    c.fillText(definition.label, 14, 28, state.unit ? 82 : 116);
     if (state.unit) {
       c.textAlign = 'right';
-      c.fillStyle = '#F59E0B';
-      c.shadowBlur = 0;
-      c.fillText(state.unit, 130, 28, 30);
+      c.fillStyle = accent;
+      c.font = 'bold 14px sans-serif';
+      c.fillText(state.unit, 132, 26, 40);
     }
-    c.shadowBlur = 0;
     c.textAlign = 'center';
-    c.fillStyle = '#ffffff';
+    c.fillStyle = state.percent == null && state.level === 'bad' ? colors.off : state.percent == null && state.level === 'warn' ? colors.caution : '#ffffff';
     const value = state.value || state.text;
-    c.font = `bold ${value.length > 8 ? 24 : value.length > 6 ? 30 : value.length > 4 ? 40 : 48}px sans-serif`;
-    c.fillText(value, 72, 87, 118);
+    c.font = `bold ${value.length > 8 ? 24 : value.length > 6 ? 30 : value.length > 4 ? 40 : 51}px sans-serif`;
+    c.fillText(value, 72, 91, 120);
     if (state.percent != null) {
-      c.fillStyle = '#26302b';
-      c.fillRect(14, 111, 116, 5);
-      c.fillStyle = state.active ? '#22C55E' : '#F59E0B';
-      c.fillRect(14, 111, 116 * state.percent / 100, 5);
+      c.fillStyle = '#293038';
+      c.fillRect(12, 112, 120, 7);
+      c.fillStyle = state.level === 'bad' ? colors.off : state.level === 'warn' ? colors.caution : accent;
+      c.fillRect(12, 112, 120 * state.percent / 100, 7);
     }
     return canvas.toDataURL('image/png').split(',')[1];
   }
-  c.strokeStyle = state.active ? '#22C55E' : '#F59E0B';
-  c.lineWidth = 3;
+  c.strokeStyle = accent;
+  c.lineWidth = 4;
   c.lineCap = 'round';
   c.lineJoin = 'round';
-  c.strokeRect(7.5, 7.5, 129, 129);
+  c.save();
+  c.translate(0, 12);
   c.beginPath();
-  const shape = definitions[name].icon;
-  if (shape === 'power') {
+  const shape = definition.warning ? 'warning' : name === 'mobiglas' ? 'mobiglas' : definition.icon;
+  if (shape === 'plus' || shape === 'minus') {
+    c.moveTo(49, 55); c.lineTo(95, 55);
+    if (shape === 'plus') { c.moveTo(72, 32); c.lineTo(72, 78); }
+  } else if (shape === 'warning') {
+    c.moveTo(72, 26); c.lineTo(101, 80); c.lineTo(43, 80); c.closePath();
+    c.moveTo(72, 43); c.lineTo(72, 60); c.moveTo(72, 70); c.lineTo(72, 71);
+  } else if (shape === 'mobiglas') {
+    c.rect(45, 34, 54, 38); c.moveTo(60, 72); c.lineTo(60, 82); c.moveTo(84, 72); c.lineTo(84, 82);
+    c.moveTo(56, 48); c.lineTo(88, 48); c.moveTo(56, 58); c.lineTo(76, 58);
+  } else if (shape === 'power') {
     c.arc(72, 55, 22, -Math.PI * .72, Math.PI * 1.72, true);
     c.moveTo(72, 25); c.lineTo(72, 55);
   } else if (shape === 'shield') {
@@ -139,16 +162,11 @@ function icon(name, state) {
     c.moveTo(58, 60); c.lineTo(65, 52); c.lineTo(72, 58); c.lineTo(85, 43);
   }
   c.stroke();
+  c.restore();
   c.textAlign = 'center';
-  c.fillStyle = '#ffffff';
-  c.shadowColor = '#ffffff';
-  c.shadowBlur = 5;
-  c.font = 'bold 13px sans-serif';
-  c.fillText(definitions[name].label, 72, 101, 123);
-  c.shadowBlur = 0;
-  c.fillStyle = state.active ? '#22C55E' : '#F59E0B';
-  c.font = 'bold 12px sans-serif';
-  c.fillText(state.text, 72, 121, 119);
+  c.fillStyle = colors[state.tone] || colors.neutral;
+  c.font = 'bold 17px sans-serif';
+  c.fillText(state.text, 72, 124, 120);
   return canvas.toDataURL('image/png').split(',')[1];
 }
 

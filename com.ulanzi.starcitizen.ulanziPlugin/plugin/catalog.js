@@ -10,7 +10,13 @@
     shields:     { label: 'SHIELDS', icon: 'shield', function: 'power_shields', hotkey: 'shields' },
     weapons:     { label: 'WEAPONS', icon: 'weapons', function: 'power_weapons', hotkey: 'weapons' },
     quantum:     { label: 'QUANTUM DRIVE', icon: 'quantum', command: 'v_toggle_qdrive_engagement' },
-    mobiglas:    { label: 'MOBIGLAS', icon: 'atc', command: 'mobiglas', hotkey: 'mobiglas' }
+    mobiglas:    { label: 'MOBIGLAS', icon: 'atc', command: 'mobiglas', hotkey: 'mobiglas' },
+    powerenginesup:    { label: 'ENGINES +', icon: 'plus', hotkey: 'powerenginesup', hotkeyOnly: true },
+    powerenginesdown:  { label: 'ENGINES -', icon: 'minus', hotkey: 'powerenginesdown', hotkeyOnly: true },
+    powershieldsup:    { label: 'SHIELDS +', icon: 'plus', hotkey: 'powershieldsup', hotkeyOnly: true },
+    powershieldsdown:  { label: 'SHIELDS -', icon: 'minus', hotkey: 'powershieldsdown', hotkeyOnly: true },
+    powerweaponsup:    { label: 'WEAPONS +', icon: 'plus', hotkey: 'powerweaponsup', hotkeyOnly: true },
+    powerweaponsdown:  { label: 'WEAPONS -', icon: 'minus', hotkey: 'powerweaponsdown', hotkeyOnly: true }
   };
   const functions = {
     lights: ['LIGHTS', 'lights'], vtol: ['VTOL', 'vtol'], transform: ['TRANSFORM'],

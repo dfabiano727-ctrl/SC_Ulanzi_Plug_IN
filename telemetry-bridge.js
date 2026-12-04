@@ -64,7 +64,7 @@ http.createServer(async (req, res) => {
       const name = req.url.slice('/press/'.length);
       if (!Object.hasOwn(actions, name)) return reply(res, 404, { error: 'Unknown action' }, cors);
       const action = actions[name];
-      if (!action.function && !action.command) return reply(res, 405, { error: 'Display-only action' }, cors);
+      if (!action.function && !action.command && !action.hotkeyOnly) return reply(res, 405, { error: 'Display-only action' }, cors);
       const mode = req.headers['x-control-mode'] || 'hotkey';
       if (mode === 'hotkey') {
         if (!action.hotkey) return reply(res, 409, { error: 'No verified default hotkey for this action' }, cors);
@@ -78,6 +78,7 @@ http.createServer(async (req, res) => {
         }
         reply(res, 200, { ok: true }, cors);
       } else if (mode === 'api') {
+        if (action.hotkeyOnly) return reply(res, 409, { error: 'This action is available only in LIVE hotkey mode' }, cors);
         const target = action.function ? `/api/v1/ship/functions/${action.function}/press` : `/api/v1/actions/${action.command}/trigger`;
         reply(res, 200, await upstream(target, 'POST'), cors);
       } else {

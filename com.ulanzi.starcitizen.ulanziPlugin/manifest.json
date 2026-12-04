@@ -9,6 +9,54 @@
   "CodePath": "plugin/app.html",
   "Actions": [
     {
+      "Name": "Engine Power +",
+      "UUID": "com.ulanzi.starcitizen.mfd.powerenginesup",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [{ "Name": "Default", "Image": "resources/icon.png" }],
+      "Controllers": ["Keypad"]
+    },
+    {
+      "Name": "Engine Power -",
+      "UUID": "com.ulanzi.starcitizen.mfd.powerenginesdown",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [{ "Name": "Default", "Image": "resources/icon.png" }],
+      "Controllers": ["Keypad"]
+    },
+    {
+      "Name": "Shield Power +",
+      "UUID": "com.ulanzi.starcitizen.mfd.powershieldsup",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [{ "Name": "Default", "Image": "resources/icon.png" }],
+      "Controllers": ["Keypad"]
+    },
+    {
+      "Name": "Shield Power -",
+      "UUID": "com.ulanzi.starcitizen.mfd.powershieldsdown",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [{ "Name": "Default", "Image": "resources/icon.png" }],
+      "Controllers": ["Keypad"]
+    },
+    {
+      "Name": "Weapon Power +",
+      "UUID": "com.ulanzi.starcitizen.mfd.powerweaponsup",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [{ "Name": "Default", "Image": "resources/icon.png" }],
+      "Controllers": ["Keypad"]
+    },
+    {
+      "Name": "Weapon Power -",
+      "UUID": "com.ulanzi.starcitizen.mfd.powerweaponsdown",
+      "Icon": "resources/icon.png",
+      "PropertyInspectorPath": "property-inspector/settings.html",
+      "States": [{ "Name": "Default", "Image": "resources/icon.png" }],
+      "Controllers": ["Keypad"]
+    },
+    {
       "Name": "ATC",
       "UUID": "com.ulanzi.starcitizen.mfd.atc",
       "Icon": "resources/icon.png",
